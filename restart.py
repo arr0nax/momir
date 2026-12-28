@@ -3,7 +3,7 @@ import time
 import subprocess
 
 # Define the GPIO pin connected to the button
-BUTTON_PIN = 25
+BUTTON_PIN = 23
 
 # Set the GPIO mode to BCM
 GPIO.setmode(GPIO.BCM)

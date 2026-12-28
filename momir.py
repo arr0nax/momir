@@ -25,7 +25,7 @@ p = Serial(devfile='/dev/serial0', baudrate=9600, bytesize=8, parity='N', stopbi
 UP_BUTTON_PIN = 27
 DOWN_BUTTON_PIN = 22
 PRINT_BUTTON_PIN = 4
-VANGUARD_BUTTON_PIN = 23
+VANGUARD_BUTTON_PIN = 25
 
 # Set the IO mode to BCM
 IO.setmode(IO.BCM)
@@ -167,9 +167,19 @@ def print_random_card(cmc): #function to print a card's text and art
     except Exception as e:
         print("An error occurred:", e)
 
-def print_vanguard():
+RULES_TEXT = """Both players start with 24 life. Both players get an emblem that says:
+X, Discard a card: Create a token that's a copy of a creature card with converted mana cost X chosen at random. Activate this ability only any time you could cast a sorcery and only once each turn."""
+
+def print_rules():
     p.hw('INIT')
-    p.image(os.path.join(BASE_DIR, "avatar.bmp"))
+    p.set(align='center', bold=True, density=5)
+    p.textln("-- RULES --")
+    p.textln("")
+    p.set(align='left', bold=False, density=4)
+    print_wrapped_text(RULES_TEXT)
+    p.textln("")
+    p.textln("")
+    p.textln("")
 
 
 
@@ -193,7 +203,7 @@ try:
 
         if(vanguard_button_state):
             PORT(0x73)
-            print_vanguard()
+            print_rules()
 
         if(print_button_state and count != 14):
             PORT(0x73)
