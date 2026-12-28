@@ -173,7 +173,7 @@ X, Discard a card: Create a token that's a copy of a creature card with converte
 def print_rules():
     p.hw('INIT')
     p.set(align='center', bold=True, density=5)
-    p.textln("-- RULES --")
+    p.textln("-- THE RULES OF MOMIR --")
     p.textln("")
     p.set(align='left', bold=False, density=4)
     print_wrapped_text(RULES_TEXT)
@@ -182,6 +182,8 @@ def print_rules():
     p.textln("")
 
 
+
+vanguard_was_pressed = False
 
 try:
     while True:
@@ -201,9 +203,10 @@ try:
             count = count % 17
             time.sleep(0.2)
 
-        if(vanguard_button_state):
+        if(vanguard_button_state and not vanguard_was_pressed):
             PORT(0x73)
             print_rules()
+        vanguard_was_pressed = vanguard_button_state
 
         if(print_button_state and count != 14):
             PORT(0x73)
