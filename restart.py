@@ -21,7 +21,7 @@ try:
 
 
         # Small delay to avoid unnecessary printing
-        time.sleep(1)
+        time.sleep(0.05)
 
 except KeyboardInterrupt:
     print("\nExiting...")
