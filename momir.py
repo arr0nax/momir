@@ -183,7 +183,21 @@ def print_rules():
 
 
 
+up_was_pressed = False
+down_was_pressed = False
+print_was_pressed = False
 vanguard_was_pressed = False
+last_press_time = 0.0
+DEBOUNCE_SECONDS = 0.05
+
+def debounced_press(state, was_pressed):
+    global last_press_time
+    if state and not was_pressed:
+        now = time.monotonic()
+        if now - last_press_time >= DEBOUNCE_SECONDS:
+            last_press_time = now
+            return True
+    return False
 
 try:
     while True:
@@ -193,25 +207,26 @@ try:
         print_button_state = not IO.input(PRINT_BUTTON_PIN)
         vanguard_button_state = not IO.input(VANGUARD_BUTTON_PIN)
 
-        if(up_button_state):
+        if(debounced_press(up_button_state, up_was_pressed)):
             count += 1
             count = count % 17
-            time.sleep(0.2)
+        up_was_pressed = up_button_state
 
-        if(down_button_state):
+        if(debounced_press(down_button_state, down_was_pressed)):
             count += 16
             count = count % 17
-            time.sleep(0.2)
+        down_was_pressed = down_button_state
 
-        if(vanguard_button_state and not vanguard_was_pressed):
+        if(debounced_press(vanguard_button_state, vanguard_was_pressed)):
             PORT(0x73)
             print_rules()
         vanguard_was_pressed = vanguard_button_state
 
-        if(print_button_state and count != 14):
+        if(debounced_press(print_button_state, print_was_pressed) and count != 14):
             PORT(0x73)
             print_random_card(count)
-            
+        print_was_pressed = print_button_state
+
 
         pin = DISPLAY[count]        # assigning value to 'pin' for each digit
         PORT(pin);                  # showing each digit on display 
