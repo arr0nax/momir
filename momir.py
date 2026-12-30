@@ -188,7 +188,7 @@ down_was_pressed = False
 print_was_pressed = False
 vanguard_was_pressed = False
 last_press_time = 0.0
-DEBOUNCE_SECONDS = 0.05
+DEBOUNCE_SECONDS = 0.1
 
 def debounced_press(state, was_pressed):
     global last_press_time
